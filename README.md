@@ -3,7 +3,7 @@
 **K-Bite Finder** is a web-based Korean restaurant and cafe recommendation service built for international travelers visiting South Korea. It helps foreign visitors discover authentic local food spots tailored to their dietary and spice preferences, complete with a "Point-and-Order" Korean phrase card.
 
 ## 🌐 Live Demo
-* **Vercel Deployment:** `https://your-project-name.vercel.app` *(Replace with your actual Vercel URL)*
+* **Vercel Deployment:** 'https://k-bite-finder.vercel.app'
 
 ## ✨ Key Features
 1. **Multi-Criteria Filtering:** Filter curated restaurants and cafes by Seoul neighborhood (`Hongdae`, `Myeongdong`, `Seongsu`, `Gangnam`), category (`Korean Meal`, `Cafe & Dessert`, `Street Food`), and dietary/spice tags (`No Spice`, `Vegetarian-Friendly`, `Spicy`).
