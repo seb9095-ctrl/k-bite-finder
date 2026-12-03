@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Bite Finder | Korean Food & Cafe Guide for Travelers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">🥢 K-Bite <span>Finder</span></a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#tips">Dining Tips</a>
+        <a href="#mylist" class="nav-saved">My List <span id="saved-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <span class="badge">🇰🇷 Traveler's Culinary Companion</span>
+      <h1>Eat Like a Local in Korea,<br />Without the Language Barrier.</h1>
+      <p>
+        Discover hand-picked Korean restaurants and aesthetic cafes filtered by your dietary needs and spice tolerance—complete with a Korean Order Card you can show straight to the staff.
+      </p>
+      <div class="hero-actions">
+        <a href="#explore" class="btn btn-primary">Explore Spots</a>
+        <button id="random-btn" class="btn btn-secondary">🎲 Surprise Me!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore & Filter Section -->
+  <section id="explore" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Explore Curated Spots</h2>
+        <p>Filter by neighborhood, category, or dietary preference.</p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="area-filter">Area</label>
+          <select id="area-filter">
+            <option value="all">All Areas</option>
+            <option value="Hongdae">Hongdae</option>
+            <option value="Myeongdong">Myeongdong</option>
+            <option value="Seongsu">Seongsu</option>
+            <option value="Gangnam">Gangnam</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Korean Meal">Korean Meal</option>
+            <option value="Cafe & Dessert">Cafe & Dessert</option>
+            <option value="Street Food">Street Food</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="dietary-filter">Spice & Dietary</label>
+          <select id="dietary-filter">
+            <option value="all">Any Preference</option>
+            <option value="No Spice">Mild / No Spice</option>
+            <option value="Vegetarian-Friendly">Vegetarian-Friendly</option>
+            <option value="Spicy">Spicy Lover</option>
+          </select>
+        </div>
+
+        <button id="reset-filters" class="btn btn-outline">Reset</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="spots-grid" class="cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- Dining Tips Section -->
+  <section id="tips" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Korean Dining Etiquette 101</h2>
+        <p>Quick local tips to make your restaurant visits smooth and enjoyable.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">🔔</div>
+          <h3>Use the Table Bell</h3>
+          <p>Most Korean restaurants have a call button on the table. Press it whenever you need service or want to order.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🥬</div>
+          <h3>Free Side Dishes (Banchan)</h3>
+          <p>Small side dishes like kimchi are complimentary and usually refillable at no extra cost.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">💧</div>
+          <h3>"Water is Self-Service"</h3>
+          <p>If you see a sign saying <em>"물 셀프 (Water Self)"</em>, grab cups and water from the dispenser near the counter.</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">💳</div>
+          <h3>No Tipping Required</h3>
+          <p>Tipping is not part of Korean culture. Pay the exact amount shown on the menu at the counter on your way out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Saved Bucket List Section -->
+  <section id="mylist" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>My Food Bucket List</h2>
+        <p>Your saved restaurants and cafes for your Korea trip.</p>
+      </div>
+      <div id="saved-grid" class="cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 K-Bite Finder. Built for Introduction to AI Programming Assignment 3.</p>
+    </div>
+  </footer>
+
+  <!-- Korean Order Helper Modal -->
+  <div id="order-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="close-modal" class="modal-close" aria-label="Close modal">&times;</button>
+      <span id="modal-area" class="badge">Area</span>
+      <h3 id="modal-title">Restaurant Name</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+
+      <div class="order-card-box">
+        <p class="order-label">📱 Show this card to the staff:</p>
+        <p id="modal-korean-phrase" class="korean-big">비빔밥 하나 주세요.</p>
+        <p id="modal-pronunciation" class="pronunciation">"Bi-bim-bap ha-na ju-se-yo."</p>
+        <p id="modal-meaning" class="meaning">Meaning: One Bibimbap, please.</p>
+      </div>
+
+      <div class="order-card-box secondary-box">
+        <p class="order-label">💡 Helpful Custom Request:</p>
+        <p id="modal-custom-kr" class="korean-med">덜 맵게 해주세요.</p>
+        <p id="modal-custom-en" class="meaning">Please make it less spicy.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
